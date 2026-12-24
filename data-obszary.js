@@ -1,0 +1,31 @@
+// Pytania przypisane do obszarów atlasu: region -> "id" albo "id:struktura"; po | hasła słownika
+const AREA_RAW = {
+  czol: 'lok1:gif nac1:gpre pad103 pad111:gpre otep4:gorb otep201:gorb lok101:gpre nac104 | Afazja Broki:gif;Abulia:gsf;Afazja globalna:gif;Hemipareza:gpre;Niedowład Todda:gpre;Spojrzenie skojarzone:gsm;Otępienie czołowo-skroniowe:gorb',
+  ciem: 'lok106:gsup lok107:gang ruch106:lps otep104:lps nac113:gpost | Agrafestezja:gpost;Astereognozja:gpost;Neglect, zespół zaniedbywania:gsup;Zespół Gerstmanna:gang;Afazja kondukcyjna:gsup;Anozognozja:gsup;Apraksja:gsup;Zwyrodnienie korowo-podstawne:lps',
+  skro: 'lok105 pad5 pad201 pad203 pad204 inf2 otep107:gti nac203 | Afazja Wernickego:gts;Prozopagnozja:gfus;Automatyzmy;Aura',
+  poty: 'pad104 lok201 lok202 nag7 otep104 | Aleksja bez agrafii;PRES;Hemianopsja;Agnozja',
+  jadra: 'nac4:put nac9 inf6 ruch1:put ruch3:put ruch5:put ruch6:cau ruch7:put ruch8:put ruch101:put ruch102 ruch103 ruch104 ruch105 ruch107 ruch108 ruch109 ruch110 ruch201 ruch202 ruch205:pal nag5 nag3:tha | Akineza;Balizm;Bradykinezja;Choroba Huntingtona:cau;Choroba Parkinsona:put;Choroba Wilsona:put;Dystonia:put;Hipomimia;Jądro niskowzgórzowe;Lewodopa;Pląsawica:cau;Wzgórze:tha;Lakuna;Zanik wieloukładowy;Fenomen „on-off”',
+  limb: 'otep1:hip pad5:amy pad204:hip dem7:hip dem8:hip inf2:hip inf107:hip inf201:hip otep202:hip onk201:hip otep101:hip | Zespół Klüvera i Bucy’ego:amy;Zespół Korsakowa;Choroba Alzheimera:hip;Konfabulacja',
+  wzrok: 'lok7:ochi dem1:on dem2:on dem4:on bol4:on bol5:on onk104:pit lok201:otr lok105:otr | Pasmo wzrokowe:otr;Hemianopsja:ochi;Pozagałkowe zapalenie nerwu wzrokowego:on;Tarcza zastoinowa:on;Amaurosis fugax:eye;NMOSD:on;Objaw Uhthoffa:on',
+  mozdz: 'roz2 roz202 nac111 dem109 onk102 onk103 onk203 lok205 ruch4 ruch203 ruch204 bol108 bol202 | Adiadochokineza;Ataksja;Dysmetria;Dyssynergia;Ataksja Friedreicha;Malformacja Chiariego;Nerwiak osłonkowy przedsionkowy;HINTS',
+  srod: 'lok3:ped lok102:mid lok103:mid lok204:csup ruch2:mid onk5:mid | Zespół Webera:ped;Postępujące porażenie nadjądrowe:mid;Pozycja dekortykacyjna:mid;Pozycja decerebracyjna:mid',
+  most: 'lok8 lok101 lok203 lok205 nag4 nag101 nag102 nac8 onk108 inf103 | Zespół zamknięcia;Oftalmoplegia międzyjądrowa;Porażenie Bella',
+  opus: 'lok4 lok104 nm5 inf202 dem4 roz2 nag103 | Zespół Wallenberga;Zespół opuszkowy;Zespół rzekomoopuszkowy;Nerw błędny;Dysfagia;Zespół Hornera;SLA',
+  rdzen: 'lok5 lok9 lok112 lok113 lok206 dem4 dem105 dem206 roz5 roz108 onk106 inf106 inf108 nm5 nm8 nm108 | Zespół Browna i Séquarda;Jamistość rdzenia;Mielopatia;Objaw Lhermitte’a;Sznury tylne;Zapalenie rdzenia poprzeczne;Tabes dorsalis;SMA;Klonus;Spastyczność;Objaw Romberga',
+  korz: 'lok6 lok108 lok109 lok206 nag2 inf5 nm1 nm2 nm203 | Dermatom;Radikulopatia;Miotom',
+  nerw: 'lok110 lok111 lok207 nm1 nm2 nm7 nm9 nm101 nm102 nm103 nm104 nm105 nm203 nm207 nm208 | Blok przewodzenia;CIDP;Zespół Guillaina i Barrégo;Polineuropatia;Zespół cieśni nadgarstka;Objaw Tinela;Fala F;Neuropatia cienkich włókien;Zespół Millera Fishera;Chód koguci;Splot ramienny;Meralgia paraesthetica',
+  zlacze: 'nm3:post nm4:bout nm6 nm106:post nm107 nm202:bout nag107:bout | Miastenia:post;Zespół Lamberta i Eatona:bout;Złącze nerwowo-mięśniowe;Próba stymulacyjna;Przeciwciała anty-MuSK:post;Przełom miasteniczny',
+  miesien: 'nm109 nm110 nm111 nm112 nm201 nm204 nm205 nm206 | Dystrofia Duchenne’a;Dystrofia miotoniczna;Miopatia;Miotonia;Objaw Gowersa;Choroba Pompego;Chód kaczkowaty;Jednostka ruchowa;Skala MRC'
+};
+Object.assign(AREA_RAW, AREA_BODY);
+const AREA = {}, QAREA = {}; // region -> [[id, struktura]], id -> [region, struktura]
+const addArea = (r, id, k) => { if (!QS.some(q => q.id === id)) return; (AREA[r] ||= []).push([id, k || '']); QAREA[id] ||= [r, k || '']; };
+for (const r in AREA_RAW) { const [a, b] = AREA_RAW[r].split('|'); a.trim().split(/\s+/).filter(Boolean).forEach(x => addArea(r, ...x.split(':'))); b.trim().split(';').forEach(x => { const [t, k] = x.split(':'), g = GL.find(y => y.t === t.trim()); if (g && QS.some(q => q.id === 't_' + g.id.slice(2))) addArea(r, 't_' + g.id.slice(2), k); }); }
+// Pytanie o każdą strukturę, której opis jest potwierdzony i nie powtarza się
+{ const seenK = new Set(), all = Object.keys(ATLAS).flatMap(r => ATLAS[r].p.map(p => [r, ...p])).filter(x => !seenK.has(x[1]) && seenK.add(x[1])), cnt = {}; all.forEach(x => cnt[x[3]] = (cnt[x[3]] || 0) + 1);
+  all.forEach(([r, k, n, f], i) => { if (!ZR.T[k] || cnt[f] > 1 || f.length < 38 || ZR.AF_NO.includes(k)) return; const near = all.filter(x => x[0] === r && x[1] !== k), body = !!AREA_BODY[r], far = all.filter(x => x[0] !== r && !!AREA_BODY[x[0]] === body), pick = (P, m) => { const s = []; for (let j = 0; s.length < m && j < P.length; j++) { const c = P[(i * 5 + j * (P.length % 7 ? 7 : 3)) % P.length][2]; if (!s.includes(c)) s.push(c); } return s; };
+    const a1 = pick(near, near.length > 3 ? 3 : 1), wr = [...a1, ...pick(far, 3 - a1.length)]; if (n.toLowerCase().split(/[ ,()]/).some(w => w.length > 4 && !/^(nerw|mięś|część|przedni|tylny|górn|doln|kora|jądro)/.test(w) && f.toLowerCase().includes(w.slice(0, 5)))) return;
+    QS.push({ id: 'af_' + k, d: 'lok', s: 'Anatomia z modelu 3D', l: 1, term: 1, q: 'Której struktury dotyczy opis? ' + f, a: [n, ...wr], x: n + '. ' + f }); SRCOF['af_' + k] = SRCOF['s:' + k]; addArea(r, 'af_' + k, k); }); }
+{ const nm = Object.fromEntries(Object.values(ATLAS).flatMap(A => A.p.map(p => [p[0], p[1]]))), U = [...new Set(Object.values(ZR.MN))];
+  Object.keys(ATLAS).forEach(r => ATLAS[r].p.forEach((p, i) => { const k = p[0], n = ZR.MN[k]; if (!n || !nm[n]) return; const o = U.filter(x => x !== n && nm[x]), w = [0, 1, 2].map(j => nm[o[(i + j) % o.length]]); QS.push({ id: 'm_' + k, d: 'nm', s: 'Mięśnie i nerwy', l: 2, term: 1, q: `Który nerw zaopatruje ten mięsień lub grupę mięśni: ${p[1].toLowerCase()}?`, a: [nm[n], ...w], x: `${p[1]}: ${nm[n].toLowerCase()}. ${p[2]}` }); SRCOF['m_' + k] = SRCOF['s:' + k]; addArea(r, 'm_' + k, k); })); }
+Object.values(CHO).forEach(c => c.s.slice(0, 2).forEach(x => { const [r, p] = x.split(':'); addArea(r, 'c_' + c.id, p); })); [...ZR.V, ...ZR.N].forEach(v => addArea(v.loc[0], v.id, v.loc[1]));
