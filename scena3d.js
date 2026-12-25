@@ -199,7 +199,8 @@ c = mix(c, mix(uC, vec3(1.), .72), f * (uM > .5 && uM < 1.5 ? 1. : .8)); vec3 g 
   const box = ks => { const b = new T.Box3(); ks.forEach(k => parts[k]?.m.forEach(m => b.union(m.userData.bb))); return b; };
   // Miejsce na model: obok tekstu po lewej i kolumny opisów po prawej
   let offT = 0, offN = 0;
-  function frameW() { const w = cv.clientWidth, h = cv.clientHeight, cols = w >= 600 && !heat && !route && (sel.r ? only || ATLAS[sel.r].p.length > 1 : el.classList.contains('wide')), L = el.dataset.off && innerWidth > 900 ? w * (sel.r || HEAD[sel.s] ? .41 : .31) : 0, Rr = cols ? 215 : 0; offT = (L - Rr) / 2 / w; eff = (w - L - Rr) / h; }
+  function textW() { const t = el.dataset.off && innerWidth > 900 && el.parentElement.querySelector('.l'), L = t ? Math.max(0, t.getBoundingClientRect().right - el.getBoundingClientRect().left + 12) : 0; el.style.setProperty('--txt', L + 'px'); return L; }
+  function frameW() { const w = cv.clientWidth, h = cv.clientHeight, cols = w >= 600 && !heat && !route && (sel.r ? only || ATLAS[sel.r].p.length > 1 : el.classList.contains('wide')), L = textW(), Rr = cols ? 215 : 0; offT = (L - Rr) / 2 / w; eff = (w - L - Rr) / h; }
   const HEAD = { mozg: 1, nacz: 1 }, isBody = r => r ? !HEAD[SYSOF[r]] && r !== 'zlacze' : heat ? !!heat._b || LOW.some(x => heat[x] > .3) : !HEAD[sel.s];
   function aimBody(r, p) {
     const bb = new T.Box3(); let dir = [.3, -1, .05], pad = .87; const PB = { nsc: [.75, 1, .05], nti: [.8, 1, .04], npe: [1, -.45, .04], nra: [.9, -.5, .08], nul: [-.35, -1, .08], kzeb: [1, -.45, .1], kbio: [.5, -1, .1], klat: [.75, 1, .08], kpsr: [1, .45, .08], kstr: [1, .1, .05], kskr: [1, -.4, .05], kzwa: [1, -.5, .05], kpte: [1, -.4, 0] }; 'kczw knad kpod ktrg kgrz kpow kdwu kpbl kbrz kplk kpit kzga kpnk kpro'.split(' ').forEach(k => { PB[k] = [.55, 1, .08]; }); PB.kpnk = PB.kpro = [1, .75, .08];

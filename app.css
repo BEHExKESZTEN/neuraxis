@@ -72,7 +72,7 @@ label.f{display:grid;gap:5px;font-weight:600;font-size:15px}
 .tip3{position:absolute;left:0;top:0;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;padding:6px 12px;border-radius:8px;pointer-events:none;white-space:nowrap;z-index:3}
 .tag3:hover,.tag3[aria-pressed=true]{background:var(--sel);color:var(--ink)}
 .hero{position:relative;background:var(--stg);color:var(--ink);height:min(690px,82vh);min-height:560px;overflow:hidden}
-.hero .stage{position:absolute;inset:0;background:none}.zoom{z-index:2}
+.hero .stage{position:absolute;inset:0;background:none}@media(min-width:901px){.hero .stage :is(canvas,.lead3){-webkit-mask-image:linear-gradient(to right,transparent var(--txt,0px),#000 calc(var(--txt,0px) + 20px));mask-image:linear-gradient(to right,transparent var(--txt,0px),#000 calc(var(--txt,0px) + 20px))}}.zoom{z-index:2}
 .hero .l{position:absolute;inset:0 auto 0 0;width:min(41%,470px);padding:24px 0 24px clamp(16px,4vw,56px);display:flex;flex-direction:column;gap:16px;align-items:flex-start;justify-content:safe center;overflow-y:auto;z-index:2;pointer-events:none;scrollbar-width:none}.hero .l :is(a,button){pointer-events:auto}
 .hero .l>*{flex:none;animation:up3 .5s ease both}@keyframes up3{from{opacity:0;transform:translateY(10px)}}
 .hero p{color:var(--mut);max-width:44ch;font-size:17px}.hero .les b{display:block;font-size:14px;color:var(--hot)}.hero h1{font-size:clamp(28px,3.3vw,42px)}
