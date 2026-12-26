@@ -21,3 +21,20 @@ Pytania dopisuje się tylko do `data-nowe.js`. Jeden wiersz to jeden obiekt JSON
 
 - `node narzedzia/sprawdz.js` musi kończyć się słowami „OK, bez błędów”. Pokazuje też działy od najmniej licznego i podkategorie.
 - `node narzedzia/sprawdz.js struktury` podaje dozwolone pary do pola `loc`.
+
+# Jak dodawać pacjentów
+
+Nowych pacjentów dopisuje się na końcu listy `PAC` w `data-pacjenci2.js`. Wzorem są wpisy, które już tam są. Istniejących wpisów nie zmienia się.
+
+1. Źródło to pełny tekst opisu przypadku z PubMed Central, przeczytany w tej sesji. Samo streszczenie nie wystarcza. Opis z wewnętrzną sprzecznością się pomija.
+2. Choroba nie może się powtarzać. Lista rozpoznań to `dx` w `data-pacjenci2.js` i `data-zrodla.js`.
+3. Tylko z artykułu pochodzą: `open`, `f` (co najmniej 4 pytania wywiadu), `ex` i `te` (wyniki), `tx` (leczenie, 1 = zastosowano, 0 = zły wybór), `deb`, `out`, `src`.
+4. `need` to 1–3 kluczowe badania z wynikiem w `te`. `kx` to do 3 kluczowych elementów badania z wynikiem w `ex`.
+5. `w` to wyniki uzupełnione. Muszą pasować do choroby i nie mogą przeczyć artykułowi. Aplikacja sama oznacza je jako uzupełnione.
+   - `e`: badanie neurologiczne inne niż prawidłowe, którego nie ma w artykule.
+   - `t`: badania dodatkowe z konkretnym wynikiem.
+   - `ok`: rozsądne badania z wynikiem prawidłowym.
+   - `z`: powód, dla którego badanie jest złym wyborem u tego chorego.
+6. Badanie, którego nie ma w `te`, `t` ani `ok`, aplikacja pokazuje jako „Zły wybór” z ogólnym powodem z `ZLE` w `data-wyniki.js`. Trzeba sprawdzić, czy ten powód jest prawdziwy u tego chorego. Rozsądnego badania nie wolno tak zostawić.
+7. Nigdzie nie pisze się „nie podano w publikacji”. Powód złego wyboru nie może zdradzać rozpoznania.
+8. `m3` to miejsce na modelu 3D, `dr` to droga nerwowa (zapis jak w `data-drogi.js`), `lok` musi być z listy `LOKS`.

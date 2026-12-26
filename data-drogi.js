@@ -76,5 +76,6 @@ const DR = (() => {
   };
   const mirror = st => st.map(s => ({ ...s, pts: s.pts.map(q => Array.isArray(q) ? [-q[0], q[1], q[2]] : q.cord ? { cord: [-q.cord[0], ...q.cord.slice(1)] } : { ...q, s: -q.s }) }));
   const get = id => { const t = M[id]; return t ? t.split('|').map(x => { const [f, l, md = 'x', side] = x.split(' '), D = F[f], st = side ? mirror(D.st()) : D.st(), L = l.split(','); return { f, n: D.n + (side ? ', druga strona' : ''), c: D.c, flow: D.k === 'p', mode: D.k === 'p' ? 'p' : md, st, les: st.map((s, i) => L.includes(s.p) ? i : -1).filter(i => i >= 0) }; }).sort((a, b) => a.flow - b.flow) : null; };
+  PAC.forEach(c => { if (c.dr) M[c.id] = c.dr; });
   return { get, F, M, forCase: c => get(c.id) || get(c.cho) };
 })();
