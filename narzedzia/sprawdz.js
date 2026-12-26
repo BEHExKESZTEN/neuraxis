@@ -5,7 +5,7 @@ const fs = require('fs'), vm = require('vm'), path = require('path'), root = pat
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const files = [...html.matchAll(/<script src="(data-[^"]+)"/g)].map(m => m[1]);
 let code = files.map(f => fs.readFileSync(path.join(root, f), 'utf8')).join('\n');
-code += '\n;out.QS=QS;out.NOWE=NOWE;out.ATLAS=ATLAS;out.SRCOF=SRCOF;out.ZR=ZR;out.CASES=CASES;out.EXAM=EXAM;out.TESTS=TESTS;out.LOKS=LOKS;out.CHO=CHO;';
+code += '\n;out.QS=QS;out.NOWE=NOWE;out.ATLAS=ATLAS;out.SRCOF=SRCOF;out.ZR=ZR;out.CASES=CASES;out.EXAM=EXAM;out.TESTS=TESTS;out.LOKS=LOKS;out.TOPY=TOPY;out.ROZ=ROZ;out.CHO=CHO;';
 const out = {}; vm.runInNewContext(code, { console, window: {}, out });
 const { QS, NOWE, ATLAS, SRCOF, ZR } = out, mode = process.argv[2], err = [];
 if (mode === 'struktury') { for (const r in ATLAS) console.log(r + ': ' + ATLAS[r].p.map(p => p[0] + '=' + p[1]).join('; ')); process.exit(); }
@@ -34,6 +34,7 @@ out.CASES.forEach(c => { const e = m => err.push('pacjent ' + c.id + ': ' + m), 
   if (c.w) (c.w.ok || '').split(' ').concat(Object.keys(c.w.z || {}), Object.keys(c.w.t || {})).filter(Boolean).forEach(k => { if (!tk.includes(k)) e('nieznane badanie w polu w: ' + k); });
   c.need.forEach(k => { if (!c.te[k]) e('kluczowe badanie bez wyniku z artykułu: ' + k); }); c.kx.forEach(k => { if (!c.ex[k]) e('kluczowy element badania bez wyniku: ' + k); });
   if (!out.LOKS.includes(c.lok)) e('nieznana lokalizacja ' + c.lok); if (!c.tx.some(t => t[1]) || !c.tx.some(t => !t[1])) e('leczenie musi mieć dobre i złe wybory');
+  const R = c.r || out.ROZ[c.id]; if (!R) e('brak odpowiedzi w wywiadzie (pole r)'); else Object.entries(R).forEach(([k, v]) => { if (!out.TOPY.some(x => x[0] === k)) e('nieznany temat wywiadu ' + k); if (typeof v === 'number' && !c.f[v]) e('temat ' + k + ' wskazuje brakującą odpowiedź ' + v); });
   if (c.m3) { const A = ATLAS[c.m3[0]]; if (!A || (c.m3[1] && !A.p.some(p => p[0] === c.m3[1]))) e('nieznana struktura ' + c.m3); } });
 const by = {}; QS.forEach(q => by[q.d] = (by[q.d] || 0) + 1);
 console.log('Pytań razem: ' + QS.length + ', dodawanych na bieżąco: ' + NOWE.length + ', najwyższe id: dn' + Math.max(0, ...NOWE.map(q => +q.id.slice(2))));

@@ -33,7 +33,7 @@ const PAC = [
   { id: 'r_zrdz', t: 'Nogi odmówiły posłuszeństwa po 10 minutach jazdy', sex: 'M', age: '68 lat', d: 'nag', lv: 2, kind: 'r', open: 'Mężczyzna, 68 lat. Nagłe osłabienie nóg po 10 minutach wyścigu rowerowego.',
     f: [['kiedy|poczat|nagl|zacze', 'Nagle, po 10 minutach wyścigu rowerowego.', 1, 'Kiedy osłabły nogi?'],
       ['bol|czuc|dretw|mrow', 'Bolą go obie nogi i czuje w nich nieco słabiej.', 1, 'Czy jest ból lub gorsze czucie?'],
-      ['mocz|stolec|pecherz|zwieracz', 'Przy przyjęciu nie. W 2. dobie przestał oddawać mocz i założono cewnik.', 1, 'Czy oddaje mocz?'],
+      ['mocz|stolec|pecherz|zwieracz', 'Tak, przy przyjęciu bez kłopotu. W 2. dobie przestał oddawać mocz i założono cewnik.', 1, 'Czy oddaje mocz?'],
       ['chorob|serc|leczy|nadcis', 'Nadciśnienie i choroba niedokrwienna serca. Wcześniej bez objawów neurologicznych.', 1, 'Na co choruje?'],
       ['lek|przyjm|aspir', 'Kwas acetylosalicylowy, nebiwolol, atorwastatynę, walsartan z hydrochlorotiazydem.', 0, 'Jakie leki przyjmuje?'],
       ['pali|papieros|tyton', 'Nie pali.', 0, 'Czy pali?']],
