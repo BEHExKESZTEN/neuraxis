@@ -36,6 +36,7 @@ Nowych pacjentów dopisuje się na końcu listy `PAC` w `data-pacjenci2.js`. Wzo
    - `ok`: rozsądne badania z wynikiem prawidłowym.
    - `z`: powód, dla którego badanie jest złym wyborem u tego chorego.
    - `r` (obok `w`): odpowiedzi na typowe pytania wywiadu. Tematy i zwykłe odpowiedzi są w `TOPY` w `data-rozmowa.js`. Liczba to numer odpowiedzi w `f`, tekst to odpowiedź uzupełniona. Trzeba przejrzeć wszystkie tematy i wpisać każdy, w którym zwykła odpowiedź byłaby fałszywa u tego chorego. Odpowiedź dotyczy chwili przyjęcia. Późniejsze zdarzenia opisuje się tylko w `out`, z podaniem czasu, a wynik prawidłowy na początku trzeba tam wyjaśnić.
+   - `fu` (obok `w`): kontrola po czasie, jeśli autorzy powtórzyli badania i podali termin oraz wynik. Zapis jak w `data-kontrola.js`. Gdy artykuł tego nie podaje, pola `fu` się nie dodaje. Późniejszego wyniku nie wpisuje się do `te`.
 6. Badanie, którego nie ma w `te`, `t` ani `ok`, aplikacja pokazuje jako „Zły wybór” z ogólnym powodem z `ZLE` w `data-wyniki.js`. Trzeba sprawdzić, czy ten powód jest prawdziwy u tego chorego. Rozsądnego badania nie wolno tak zostawić.
 7. Nigdzie nie pisze się „nie podano w publikacji”. Powód złego wyboru nie może zdradzać rozpoznania.
 8. `m3` to miejsce na modelu 3D, `dr` to droga nerwowa (zapis jak w `data-drogi.js`), `lok` musi być z listy `LOKS`.

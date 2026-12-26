@@ -35,6 +35,7 @@ out.CASES.forEach(c => { const e = m => err.push('pacjent ' + c.id + ': ' + m), 
   c.need.forEach(k => { if (!c.te[k]) e('kluczowe badanie bez wyniku z artykułu: ' + k); }); c.kx.forEach(k => { if (!c.ex[k]) e('kluczowy element badania bez wyniku: ' + k); });
   if (!out.LOKS.includes(c.lok)) e('nieznana lokalizacja ' + c.lok); if (!c.tx.some(t => t[1]) || !c.tx.some(t => !t[1])) e('leczenie musi mieć dobre i złe wybory');
   const R = c.r || out.ROZ[c.id]; if (!R) e('brak odpowiedzi w wywiadzie (pole r)'); else Object.entries(R).forEach(([k, v]) => { if (!out.TOPY.some(x => x[0] === k)) e('nieznany temat wywiadu ' + k); if (typeof v === 'number' && !c.f[v]) e('temat ' + k + ' wskazuje brakującą odpowiedź ' + v); });
+  if (c.fu) c.fu.forEach(s => { if (!s.w || !s.s || !s.need?.length) e('kontrola: brak czasu, stanu lub need'); s.need.forEach(k => { if (!s.te[k]) e('kontrola: brak wyniku ' + k); }); [...Object.keys(s.te), ...Object.keys(s.t || {})].forEach(k => { if (!tk.includes(k)) e('kontrola: nieznane badanie ' + k); }); });
   if (c.m3) { const A = ATLAS[c.m3[0]]; if (!A || (c.m3[1] && !A.p.some(p => p[0] === c.m3[1]))) e('nieznana struktura ' + c.m3); } });
 const by = {}; QS.forEach(q => by[q.d] = (by[q.d] || 0) + 1);
 console.log('Pytań razem: ' + QS.length + ', dodawanych na bieżąco: ' + NOWE.length + ', najwyższe id: dn' + Math.max(0, ...NOWE.map(q => +q.id.slice(2))));
