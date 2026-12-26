@@ -82,7 +82,7 @@ function rail() {
   const n = due().length;
   $('#rail').innerHTML = `<div class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2c8 0 13 5 13 10 0 6-5 8-10 8l-1 8h-4l-1-8C6 20 2 17 2 12 2 6 7 2 15 2z" fill="var(--hotbg)"/><path d="M8 11c3-3 5 1 8-1s4 1 6 0" fill="none" stroke="var(--bg)" stroke-width="2" stroke-linecap="round"/></svg>Neuraxis</div>${torSw()}` +
     NAV.map(([id, t, x]) => `<a class="nav${x ? ' x' : ''}" href="#${id}"${view === id ? ' aria-current="page"' : ''}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[id]}</svg>${t}${id === 'powtorki' && n ? `<span class="badge">${n}</span>` : ''}</a>`).join('') +
-    `<div class="railend"><span>${streak() ? pl(streak(), 'dzień', 'dni', 'dni') + ' nauki z rzędu' : 'Wersja testowa, postępy zapisują się w tej przeglądarce'}</span></div>`;
+    `<div class="railend"><span>${streak() ? pl(streak(), 'dzień', 'dni', 'dni') + ' nauki z rzędu' : (window.claude?.use ? 'Postępy zapisują się na Twoim koncie Claude' : 'Wersja testowa, postępy zapisują się w tej przeglądarce')}</span></div>`;
 }
 const go = v => { if (location.hash === '#' + v) route(); else location.hash = v; };
 function route() { let h = decodeURIComponent(location.hash.slice(1)); if (h.startsWith('siec/')) { nid = Net.get(h.slice(5)) ? h.slice(5) : ''; h = 'siec'; } else if (h === 'siec') nid = ''; view = NAV.some(n => n[0] === h) ? h : 'pulpit'; render(); scrollTo(0, 0); }
